@@ -1,0 +1,117 @@
+.tree-item {
+    position: relative;
+    display: flex;
+    min-width: 135px;
+    margin: 10px 0px;
+}
+
+.tree-item-decoration-container {
+    margin-right: 5px;
+    width: 30px;
+}
+
+.right-shift {
+    animation: right-shift 0.2s;
+    animation-fill-mode: forwards;
+}
+
+.left-shift {
+    animation: left-shift 0.2s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes right-shift {
+    0% {
+        width: 20px;
+    }
+    100% {
+        width: 60px;
+    }
+}
+
+@keyframes left-shift {
+    0% {
+        width: 60px;
+    }
+    100% {
+        width: 20px;
+    }
+}
+
+.tree-item-decoration {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 1px;
+    width: inherit;
+    background: rgb(200, 200, 200);
+}
+
+.tree-item-text {
+    right: 0;
+    cursor: pointer;
+}
+
+.tree-decoration {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 1px;
+    background: rgb(200, 200, 200);
+}
+
+.tree-header-to-green {
+    animation: tree-header-to-green 0s;
+    animation-fill-mode: forwards;
+}
+
+.tree-header-to-white {
+    animation: tree-header-to-white 0s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-in;
+}
+
+@keyframes tree-header-to-green {
+    0% {
+        color: rgb(0, 0, 0);
+    }
+    100% {
+        color: rgb(255, 255, 255);
+    }
+}
+
+@keyframes tree-header-to-white {
+    0% {
+        color: rgb(255, 255, 255);
+    }
+    100% {
+        color: rgb(255, 255, 255);
+    }
+}
+
+.tree-header-active {
+    color: rgb(200, 200, 200);
+    font-size: 12px;
+    border-bottom: 1px solid rgb(0, 0, 0);
+}
+
+.tree-header-inactive {
+    color: rgb(100, 100, 100);
+    font-weight: medium;
+    font-size: 12px;
+    &:hover {
+        color: rgb(80, 80, 80);
+    }
+}
+
+.tree-subitem-active {
+    color: rgb(0, 255, 255);
+}
+
+.tree-subitem-inactive {
+    color: rgb(200, 200, 200);
+    &:hover {
+        color: rgb(255, 255, 255);
+    }
+}

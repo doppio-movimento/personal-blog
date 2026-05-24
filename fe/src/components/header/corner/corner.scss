@@ -1,0 +1,24 @@
+.gradient-rotation {
+    animation: gradient-rotation 2s infinite;
+}
+
+@keyframes gradient-rotation {
+    $frames: 40;
+    @for $i from 0 through $frames {
+        #{$i * (100 / $frames)}% {
+            background: linear-gradient(
+                #{100 + $i * (360 / $frames)}deg,
+                rgb(30, 30, 30),
+                rgb(0, 0, 0)
+            );
+        }
+    }
+}
+
+.corner-text-active {
+    color: rgb(210, 230, 255);
+}
+
+.corner-text-inactive {
+    color: rgb(230, 230, 230);
+}

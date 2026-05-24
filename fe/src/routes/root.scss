@@ -1,0 +1,14 @@
+@use '~/styles/_colors' as c;
+
+html {
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    background: c.$primary-color;
+    height: 100vh;
+    overflow-y: scroll;
+    overscroll-behavior: contain;
+    scrollbar-color: rgb(90, 90, 100) rgb(20, 20, 35);
+}

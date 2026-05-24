@@ -1,0 +1,33 @@
+.about-me {
+    position: relative;
+    min-height: inherit;
+}
+
+.cv-main-name {
+    position: relative;
+    margin: 30px auto 0px auto;
+    width: max-content;
+    font:
+        40px 'Cormorant Garamond',
+        serif;
+    color: rgb(200, 210, 240);
+}
+
+.cv-social-media-icon-container {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 170px;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-items: center;
+    z-index: 2;
+}
+
+.cv-social-media-icon {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(10px 5px 15px black);
+    -moz-user-select: none;
+}

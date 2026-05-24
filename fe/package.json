@@ -1,0 +1,54 @@
+{
+    "name": "fe",
+    "version": "0.1.0",
+    "private": true,
+    "dependencies": {
+        "@mapbox/mapbox-gl-directions": "^4.3.1",
+        "axios": "^1.7.9",
+        "babel-plugin-root-import": "^6.6.0",
+        "cra-template": "1.2.0",
+        "customize-cra": "^1.0.0",
+        "lodash": "^4.17.21",
+        "mapbox-gl": "^3.11.1",
+        "prettier": "^3.4.2",
+        "react": "^19.0.0",
+        "react-app-rewired": "^2.2.1",
+        "react-dom": "^19.0.0",
+        "react-router": "^7.1.1",
+        "react-router-dom": "^7.1.1",
+        "react-scripts": "5.0.1",
+        "uuid": "^11.0.3"
+    },
+    "devDependencies": {
+        "autoprefixer": "^10.4.20",
+        "postcss": "^8",
+        "postcss-cli": "^11.0.0",
+        "tailwindcss": "^3.4.17"
+    },
+    "scripts": {
+        "build:css": "postcss src/styles/index.css -o src/index.css",
+        "watch:css": "postcss src/styles/index.css -o src/index.css -w",
+        "start": "npm run watch:css & react-app-rewired start",
+        "build": "npm run build:css && react-app-rewired build",
+        "test": "react-app-rewired test --env=jsdom",
+        "eject": "react-scripts eject"
+    },
+    "eslintConfig": {
+        "extends": [
+            "react-app",
+            "react-app/jest"
+        ]
+    },
+    "browserslist": {
+        "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+        ],
+        "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+        ]
+    }
+}

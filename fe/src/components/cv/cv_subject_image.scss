@@ -1,0 +1,45 @@
+$frames: 100;
+$minOpacity: 0.4;
+$maxOpacity: 0.9;
+
+.cv-subject-image {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 544px;
+    width: 544px;
+    overflow: hidden;
+    filter: drop-shadow(20px 10px 25px rgba(0, 0, 0, 0.4));
+    -moz-user-select: none;
+}
+
+.subject-image-brighten {
+    animation: subject-image-brighten 0.3s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease;
+}
+
+.subject-image-darken {
+    animation: subject-image-darken 0.2s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease;
+}
+
+@keyframes subject-image-brighten {
+    @for $i from 0 through $frames {
+        #{$i * calc(100 / $frames)}% {
+            opacity: #{$minOpacity +
+                ($i * calc(($maxOpacity - $minOpacity) / $frames))};
+        }
+    }
+}
+
+@keyframes subject-image-darken {
+    @for $i from 0 through $frames {
+        #{$i * calc(100 / $frames)}% {
+            opacity: #{$maxOpacity -
+                ($i * calc(($maxOpacity - $minOpacity) / $frames))};
+        }
+    }
+}

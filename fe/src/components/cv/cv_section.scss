@@ -1,0 +1,81 @@
+$frames: 100;
+$benchedWidth: 135;
+$displayedWidth: 800;
+$benchedHeight: 32;
+$displayedHeight: 480;
+
+.cv-section {
+    position: absolute;
+    filter: drop-shadow(1px 10px 15px rgba(0, 0, 0, 0.5));
+    transform: translateX(-50%);
+    --xStart: 0;
+    --yStart: 0;
+}
+
+.cv-section-displayed {
+    background: linear-gradient(
+        rgba(255, 255, 255, 0.3),
+        rgba(200, 210, 240, 0.4)
+    );
+    animation: cv-section-grow-and-display 0.1s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-out;
+}
+
+.cv-section-benched {
+    background: linear-gradient(
+        rgba(255, 255, 255, 0.2),
+        rgba(200, 210, 240, 0.3)
+    );
+    animation: cv-section-shrink-and-bench 0.1s;
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-out;
+    &:hover {
+        background: linear-gradient(
+            rgba(255, 255, 255, 0.9),
+            rgba(200, 210, 240, 0.8)
+        );
+    }
+}
+
+.cv-section-tall {
+}
+
+@keyframes cv-section-heighten {
+}
+
+@keyframes cv-section-grow-and-display {
+    $xDistance: calc(50% - var(--xStart));
+    $yDistance: calc(var(--yStart) - 50px);
+    @for $i from 0 through $frames {
+        #{$i * calc(100 / $frames)}% {
+            width: #{$benchedWidth +
+                ($i * calc(($displayedWidth - $benchedWidth) / $frames))}px;
+            height: #{$benchedHeight +
+                ($i * calc(($displayedHeight - $benchedHeight) / $frames))}px;
+            left: calc(var(--xStart) + ($i * ($xDistance / $frames)));
+            top: calc(var(--yStart) - ($i * ($yDistance / $frames)));
+            @if $i == $frames {
+                cursor: auto;
+            }
+        }
+    }
+}
+
+@keyframes cv-section-shrink-and-bench {
+    $xDistance: calc(50% - var(--xStart));
+    $yDistance: calc(50px - var(--yStart));
+    @for $i from 0 through $frames {
+        #{$i * calc(100 / $frames)}% {
+            width: #{$displayedWidth -
+                ($i * calc(($displayedWidth - $benchedWidth) / $frames))}px;
+            height: #{$displayedHeight -
+                ($i * calc(($displayedHeight - $benchedHeight) / $frames))}px;
+            left: calc(50% - ($i * ($xDistance / $frames)));
+            top: calc(50px - ($i * ($yDistance / $frames)));
+            @if $i == $frames {
+                cursor: pointer;
+            }
+        }
+    }
+}
